@@ -38,5 +38,7 @@ The most common of these are the *Mode* options present in some counters. The le
 
 Some other options you can look at disabling include **Show Percentage** for Notes and **Show Rank** if you're still using the Counters+ Score counter.
 
+Or, if you feel like you need a temporary break from Counters+, disable the entire plugin through the Main Settings page, and prevent any and all counters from loading in the song. How about *that* for performance?
+
 ## Clean up your Plugins folder
 As I said, sometimes it is the sheer amount of mods you have installed that hinders performance. Go through your Plugins folder, and uninstall those you do not commonly use, even if that is Counters+ ~~*(sniff)*~~.
