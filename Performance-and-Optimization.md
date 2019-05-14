@@ -31,5 +31,12 @@ Don't lie: You don't look at all of the Counters+ counters. Hell, I bet you even
 
 Heck, you can disable the Progress and Score counters, and not even have Counters+ touch them, if you're looking for that extra amount of performance (Which, if you previously had them using the Base Game modes, isn't much).
 
+## Messing With Settings
+If you feel like you quite enjoy some of the counters Counters+ brings to the table, another option might be to fiddle with settings that reduce performance. Most of these settings are probably just bells and whistles that aren't *needed* for the counter to function.
+
+The most common of these are the *Mode* options present in some counters. The least performance hitting one of them all is the *Base Game* option, so wherever that is possible, use it. Other *Mode* options that yield performance boosts include *Top 5 Sec.* for Speed, and *Highest* for Spinometer.
+
+Some other options you can look at disabling include **Show Percentage** for Notes and **Show Rank** if you're still using the Counters+ Score counter.
+
 ## Clean up your Plugins folder
 As I said, sometimes it is the sheer amount of mods you have installed that hinders performance. Go through your Plugins folder, and uninstall those you do not commonly use, even if that is Counters+ ~~*(sniff)*~~.
