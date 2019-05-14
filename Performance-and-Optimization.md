@@ -1,0 +1,1 @@
+As some high-level Beat Saber users have mentioned, Counters+ has a bit of a performance hit depending on your layout. This page is designed to give tips and other information about how to limit Counters+'s impact on your game.
