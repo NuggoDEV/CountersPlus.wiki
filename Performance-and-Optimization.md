@@ -1,3 +1,8 @@
+# Note
+As of Counters+ version `1.5.7`, most performance related issues have been eliminated or reduced significantly. It should now be safe to use the Score and Average Cut counters.
+
+---
+
 As some high-level Beat Saber users have mentioned, Counters+ has a bit of a performance hit depending on your layout. This page is designed to give tips and other information about how to limit Counters+'s impact on your game.
 
 Throughout updates, I've tried my best to optimize and improve performance on several counters, but really the only tester I have is me, myself, and I. I've tried to invite users using the Hotfix/Beta builds on the GitHub, but sometimes that isn't enough. Even though Counters+ might work fine for me, it might not for you.
