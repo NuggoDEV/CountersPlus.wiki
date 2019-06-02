@@ -42,7 +42,8 @@ public class Plugin : IBeatSaberPlugin {
           };
           CustomCounterCreator.Create(counter);
      }
-}```
+}
+```
 
 And that's it! If it has not yet been created, Counters+ will append the custom counter to its `CountersPlus.ini` file, and will go off of that from now on. Your Counter can now be subject to the same base configuration settings as every counter!
 
@@ -65,7 +66,8 @@ public class Plugin : IBeatSaberPlugin {
           };
           CustomCounterCreator.Create(counter, defaults);
      }
-}```
+}
+```
 
 When your Custom Counter is created for the first time, Counters+ will use your `CustomConfigModel` as defaults when saving to config.
 
@@ -84,7 +86,8 @@ public class Plugin : IBeatSaberPlugin {
           //...
           CustomCounterCreator.Create(counter, defaults, ICounterPositions.AboveHighway, ICounterPositions.BelowEnergy);
      }
-}```
+}
+```
 
 ...It really is as simple as that! *If you do not input any restricted positions, the counter will instead be able to use all 6.*
 
