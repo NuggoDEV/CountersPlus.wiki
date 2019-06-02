@@ -18,6 +18,8 @@ public class Plugin : IBeatSaberPlugin {
 }
 ```
 
+***To prevent unwanted exceptions, put your Custom Counter creation code into its own separate function!***
+
 ## Adding A Custom Counter
 Next, reference the CountersPlus.Custom namespace (`using CountersPlus.Custom;`), and create a CustomCounter object.
 
