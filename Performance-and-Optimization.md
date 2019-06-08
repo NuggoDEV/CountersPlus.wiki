@@ -1,5 +1,5 @@
 # Note
-As of Counters+ version `1.5.7`, most performance related issues have been eliminated or reduced significantly. It should now be safe to use the Score and Average Cut counters.
+As of Counters+ version `1.5.7`, most performance related issues have been eliminated or reduced significantly. This guide should no longer be necessary, however will be here if you are still encountering performance issues with Counters+.
 
 ---
 
