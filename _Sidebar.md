@@ -3,7 +3,7 @@
 #### [Performance/Optimization](https://github.com/Caeden117/CountersPlus/wiki/Performance-and-Optimization)
 #### [For Developers](https://github.com/Caeden117/CountersPlus/wiki/For-Developers)
 ## [Counters](https://github.com/Caeden117/CountersPlus/wiki/Counter)
-#### Missed
+#### [Missed](https://github.com/Caeden117/CountersPlus/wiki/Missed)
 #### Notes
 #### Score
 #### Progress
