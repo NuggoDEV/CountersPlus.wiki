@@ -2,3 +2,14 @@
 #### [Settings Menu](https://github.com/Caeden117/CountersPlus/wiki/Settings)
 #### [Performance/Optimization](https://github.com/Caeden117/CountersPlus/wiki/Performance-and-Optimization)
 #### [For Developers](https://github.com/Caeden117/CountersPlus/wiki/For-Developers)
+## Counters
+#### Missed
+#### Notes
+#### Score
+#### Progress
+#### Personal Best
+#### Cut
+#### Speed
+#### Spinometer
+#### Notes Left
+#### Fails
