@@ -9,5 +9,6 @@ Allows Notes Counter to display a percentage of the notes you hit correctly over
 #### Decimal Precision
 If **Show Percentage** is enabled, how precise should the percentage go.
 
+For reference:
 - **2** is precise to the 100ths (90.25%, for example)
 - **4** is precise to the 10000ths (90.2463%, for example)
