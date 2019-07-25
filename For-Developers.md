@@ -26,7 +26,7 @@ Next, reference the CountersPlus.Custom namespace (`using CountersPlus.Custom;`)
 * **SectionName** is used as an identifier in the Counters+ config. ***Make sure it is unique!***
 * **Name** is the display name to be displayed in the Counters+ Settings Menu.
 * **BSIPAMod**/**Mod** are references to the plugin that created it. Use one or the other depending on if your plugin is a BSIPA plugin (Inherits `IBeatSaberPlugin`), or an IPA Reloaded plugin (Inherits `IPlugin`).
-* **Counter** is the *name* of the GameObject that contains your Counter. Make sure any and all TextMeshPro objects you have are parented to a Canvas component that is on this GameObject. ***You can only have 1 GameObject per Custom Counter!***
+* **Counter** is the *name* of the GameObject that contains your Counter. Make sure any and all UI components you have are parented to a Canvas component that is on this GameObject. ***You can only have 1 GameObject per Custom Counter!***
 
 Finally, you can call `CustomCounterCreator.Create()` to create your Custom Counter.
 
