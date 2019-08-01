@@ -12,11 +12,21 @@ Click the button itself, and you should be taken to the Counters+ settings UI.
 
 ## Layout
 
-The list on your left displays all of the available counters in Counters+, displayed with little personalized icons and a small description about each of them. The middle screen is hidden, and a live display of how your setup will look like will be in it's place. The right panel can display multiple things, such as settings lists for your counters, or in its default state, credits and buttons that lead to certain websites.
+### Before 1.6.0
+
+The list on your left displays all of the available counters in Counters+, displayed with little personalized icons and a small description about each of them. The middle screen is hidden, and a live display of how your setup will look like will be in its place. The right panel can display multiple things, such as settings lists for your counters, or in its default state, credits and buttons that lead to certain websites.
+
+### 1.6.0 And Beyond
+
+The panel on your left displays the Credits screen, with the version you are currently using along with various buttons that lead to websites, such as the Counters+ GitHub, and the back button to return to the Beat Saber menu.
+
+The middle screen is hidden, and a live display of how your setup will look like will be in its place. Below that, the bottom now has a list of all the available counters in Counters+, including Custom Counters added by other mods, displayed with little personalized icons and a small, perhaps humorous, tagline for each of them.
+
+The right panel displays the settings for each Counter. You can refresh this right panel from the default filler text by clicking one of the Counter icons in the center of the menu.
 
 ## Interacting
 
-To edit a counter, or Counters+ itself, click on the corresponding icon on the left display panel. The corresponding counter (Unless the counter is disabled, or if the selected page is Main Settings, Credits, or Contributors) will highlight yellow, and the settings corresponding to that counter will display on the right panel.
+To edit a counter, or Counters+ itself, click on the corresponding icon in the center of the menu. The corresponding counter (Unless the counter is disabled, or it is not about a specific counter) will highlight yellow, and the settings corresponding to that counter will display on the right panel.
 
 For more information on a certain counter's settings, please see their respective Wiki page.
 
