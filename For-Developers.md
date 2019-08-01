@@ -3,6 +3,7 @@ Have you ever wanted to add a counter of your own to Counters+, but you want it 
 # Index
 Because this page might be long, here are some quick links to the various ways you can contribute to Counters+.
 - [Custom Counter System](https://github.com/Caeden117/CountersPlus/wiki/For-Developers#custom-counter-system)
+- [Adding New Options to Existing Counters](https://github.com/Caeden117/CountersPlus/wiki/For-Developers#adding-new-options-to-existing-counters)
 
 # Custom Counter System
 The Custom Counter system is a way to store a reference to another mod's GameObject in the Counters+ config, along with basic credits and other settings information, to allow a user to easily reconfigure the positioning of an outside counter as if it was part of Counters+.
