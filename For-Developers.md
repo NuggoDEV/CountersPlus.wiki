@@ -73,11 +73,10 @@ public class Plugin : IBeatSaberPlugin {
      //...
      private void AddCustomCounter() {
           //...
-          CustomConfigModel defaults = new CustomConfigModel(counter.Name) {
-               Enabled = true,
-               Position = CountersPlus.Config.ICounterPositions.AboveCombo,
-               Distance = 0,
-          };
+          CustomConfigModel defaults = new CustomConfigModel(counter.Name);
+          defaults.Enabled = true;
+          defaults.Position = CountersPlus.Config.ICounterPositions.AboveCombo;
+          defaults.Distance = 0;
           CustomCounterCreator.Create(counter, defaults);
      }
 }
