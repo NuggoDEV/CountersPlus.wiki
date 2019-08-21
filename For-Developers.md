@@ -1,7 +1,8 @@
-Have you ever wanted to add a counter of your own to Counters+, but you want it to also be its own standalone mod? Counters+ has a solution that allows you to easily implement any Counter of choice into the Counters+ system, allowing people to easily reposition them as if it was part of Counters+.
+Here is where you'll find tutorials and information about various development-related things for Counters+. Whether you just want to get the project set up, or you want to expand upon the project, this page should have the information you need.
 
 # Index
 Because this page might be long, here are some quick links to the various ways you can contribute to Counters+.
+- [Setting Up Your Project](https://github.com/Caeden117/CountersPlus/Wiki/For-Developers#getting-set-up)
 - [Custom Counter System](https://github.com/Caeden117/CountersPlus/wiki/For-Developers#custom-counter-system)
 - [Adding New Options to Existing Counters](https://github.com/Caeden117/CountersPlus/wiki/For-Developers#adding-new-options-to-existing-counters)
 
@@ -38,6 +39,8 @@ If you plan on adding any new dependencies which are located in the Beat Saber d
 ```
 
 # Custom Counter System
+Have you ever wanted to add a counter of your own to Counters+, but you want it to also be its own standalone mod? Counters+ has a solution that allows you to easily implement any Counter of choice into the Counters+ system, allowing people to easily reposition them as if it was part of Counters+.
+
 The Custom Counter system is a way to store a reference to another mod's GameObject in the Counters+ config, along with basic credits and other settings information, to allow a user to easily reconfigure the positioning of an outside counter as if it was part of Counters+.
 
 Developers who create UI Enhancement mods that take up part of the in-game UI space should probably look into Counters+ integration, as users may have setups that will collide with your mod.
