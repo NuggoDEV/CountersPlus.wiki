@@ -5,6 +5,38 @@ Because this page might be long, here are some quick links to the various ways y
 - [Custom Counter System](https://github.com/Caeden117/CountersPlus/wiki/For-Developers#custom-counter-system)
 - [Adding New Options to Existing Counters](https://github.com/Caeden117/CountersPlus/wiki/For-Developers#adding-new-options-to-existing-counters)
 
+# Getting Set Up
+After forking or cloning the Counters+ source, there are a few extra steps you need to accomplish to get the plugin building.
+
+In order to build this project, please add your Beat Saber directory path to the `Counters+.csproj.user` file located in the project directory. This file is in `.gitignore`, so it will not count as a changed file.
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <!-- Set YOUR OWN Beat Saber folder here to resolve most of the dependency paths! -->
+    <BeatSaberDir>E:\Program Files (x86)\Steam\steamapps\common\Beat Saber</BeatSaberDir>
+  </PropertyGroup>
+</Project>
+```
+
+This `BeatSaberDir` property is also used in a Post Build event, where Counters+ will copy the built file from the source folder to your Beat Saber `Plugins` folder using the property.
+
+## Dependencies
+
+If you plan on adding any new dependencies which are located in the Beat Saber directory, it would be nice if you edited the paths to use `$(BeatSaberDir)` in `Counters+.csproj`, to make it easier for myself and other contributors to build the project with the new dependencies.
+
+```xml
+...
+<Reference Include="BS_Utils">
+  <HintPath>$(BeatSaberDir)\Plugins\BS_Utils.dll</HintPath>
+</Reference>
+<Reference Include="IPA.Loader">
+  <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\IPA.Loader.dll</HintPath>
+</Reference>
+...
+```
+
 # Custom Counter System
 The Custom Counter system is a way to store a reference to another mod's GameObject in the Counters+ config, along with basic credits and other settings information, to allow a user to easily reconfigure the positioning of an outside counter as if it was part of Counters+.
 
