@@ -3,7 +3,7 @@ The Counters+ Wiki is where you will find more advanced information and document
 
 *This is still in its early versions, so information may be inaccurate, or missing completely.*
 
-Counters+ is a [BSIPA](https://github.com/nike4613/BeatSaber-IPA-Reloaded/) plugin, built using .NET Framework v4.6.1.
+Counters+ is a [BSIPA](https://github.com/nike4613/BeatSaber-IPA-Reloaded/) plugin, built using .NET Framework v4.7.2 (Previously 4.6.1).
 
 # How To Install
 To install Counters+, simply install it from a mod manager of your choice (Beat Drop 2, ModAssistant, etc.). This will ensure any and all dependencies are installed.
