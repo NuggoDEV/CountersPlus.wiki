@@ -17,6 +17,7 @@ For reference:
 Mode is an generic option, found throughout many counters, that changes its display and functional behavior.
 
 The Mode options for Score Counter are:
+
 |Mode|Description|
 |-|-|
 |Original|Default mode, hijacking the base game counter w/Counters+ text.|
