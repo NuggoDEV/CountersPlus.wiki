@@ -1,9 +1,7 @@
 # CountersPlus Wiki
 The Counters+ Wiki is where you will find more advanced information and documentation about Counters+, from counters, to configuration, to how to develop for it.
 
-*This is still in its early versions, so information may be inaccurate, or missing completely.*
-
-Counters+ is a [BSIPA](https://github.com/nike4613/BeatSaber-IPA-Reloaded/) plugin, built using .NET Framework v4.7.2 (Previously 4.6.1).
+Counters+ is a [BSIPA](https://github.com/beat-saber-modding-group/BeatSaber-IPA-Reloaded/) plugin, built using .NET Framework v4.7.2 (Previously 4.6.1).
 
 # How To Install
 To install Counters+, simply install it from a mod manager of your choice (Beat Drop 2, ModAssistant, etc.). This will ensure any and all dependencies are installed.
@@ -18,4 +16,4 @@ Once in game, Counters+ will create the default configuration file in the `UserD
 # Configuration
 Counters+ has a unique settings menu that allows you to easily edit Counters+, and preview your changes in real time.
 
-For more information, see the [Settings page](https://github.com/Caeden117/CountersPlus/wiki/Settings).
+For more information, see the [Settings page](https://github.com/Caeden117/CountersPlus/wiki/Settings), or the individual Wiki pages for each counter you wish to learn more about.
