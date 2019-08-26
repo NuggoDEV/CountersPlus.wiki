@@ -5,7 +5,7 @@ A common confusion is between the Speed and Spinometer counters, more specifical
 
 **Speed** Counter measures the *positional velocity of the tips of your Sabers in meters per second.* The metrics are measured in one frame, so with a top speed of 57, *in one frame the tips of your sabers were traveling at 57 meters per second.*
 
-**Spinometer** measures the *rotational velocity of your controllers in degrees per second.* The metrics are measured in one second, so with a high value of 2870, *in second your controllers spun 2870 degrees.*
+**Spinometer** measures the *rotational velocity of your controllers in degrees per second.* The metrics are measured in one second, so with a high value of 2870, *in one second your controllers spun 2870 degrees.*
 
 ## Configuration Options
 *See [Counter](https://github.com/Caeden117/CountersPlus/wiki/Counter) for the basic configuration options.*
