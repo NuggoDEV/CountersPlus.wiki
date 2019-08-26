@@ -7,7 +7,7 @@ The Notes Counter is part of the original 4 counters in Counters+. It tracks the
 Allows Notes Counter to display a percentage of the notes you hit correctly over the notes that have passed you so far.
 
 #### Percentage Precision
-If **Show Percentage** is enabled, how precise should the percentage go.
+If **Show Percentage** is enabled, how precise should the percentage be.
 
 For reference:
 - **2** is precise to the 100ths (90.25%, for example)
