@@ -4,12 +4,12 @@
 #### [For Developers](https://github.com/Caeden117/CountersPlus/wiki/For-Developers)
 ## [Counters](https://github.com/Caeden117/CountersPlus/wiki/Counter)
 #### [Missed](https://github.com/Caeden117/CountersPlus/wiki/Missed)
-#### Notes
-#### Score
-#### Progress
-#### Personal Best
-#### Cut
-#### Speed
-#### Spinometer
-#### Notes Left
-#### Fails
+#### [Notes](https://github.com/Caeden117/CountersPlus/wiki/Notes)
+#### [Score](https://github.com/Caeden117/CountersPlus/wiki/Score)
+#### [Progress](https://github.com/Caeden117/CountersPlus/wiki/Progress)
+#### [Personal Best](https://github.com/Caeden117/CountersPlus/wiki/Personal-Best)
+#### [Cut](https://github.com/Caeden117/CountersPlus/wiki/Cut)
+#### [Speed](https://github.com/Caeden117/CountersPlus/wiki/Speed)
+#### [Spinometer](https://github.com/Caeden117/CountersPlus/wiki/Spinometer)
+#### [Notes Left](https://github.com/Caeden117/CountersPlus/wiki/Notes-Left)
+#### [Fail](https://github.com/Caeden117/CountersPlus/wiki/Fail)
