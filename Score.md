@@ -20,7 +20,7 @@ The Mode options for Score Counter are:
 
 |Mode|Description|
 |-|-|
-|Original|Default mode, hijacking the base game counter w/Counters+ text.|
-|Base Game|Leaves the Base Game text alone, while still allowing you to reposition it.|
-|Leave Points|**Original** mode, except the Points text remains under the Combo counter.|
-|Percent Only|**Original** mode, but the Points text gets removed entirely.
+|**Original**|Default mode, hijacking the base game counter w/Counters+ text.|
+|**Base Game**|Leaves the Base Game text alone, while still allowing you to reposition it.|
+|**Leave Points**|**Original** mode, except the Points text remains under the Combo counter.|
+|**Percent Only**|**Original** mode, but the Points text gets removed entirely.
