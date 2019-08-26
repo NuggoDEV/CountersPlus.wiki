@@ -6,8 +6,8 @@ The Score Counter is part of the original 4 counters in Counters+. It hijacks th
 #### Display Rank
 Displays the letter rank (**A**, **SS**, etc.) along with your percentage score.
 
-#### Decimal Precision
-How precise should the percentage go?
+#### Percentage Precision
+How precise should the percentage be?
 
 For reference:
 - **2** is precise to the 100ths (90.25%, for example)
