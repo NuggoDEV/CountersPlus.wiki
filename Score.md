@@ -16,6 +16,8 @@ For reference:
 #### Mode
 Mode is an generic option, found throughout many counters, that changes its display and functional behavior.
 
+Please be aware that some counter settings will not reflect in some Mode options.
+
 The Mode options for Score Counter are:
 
 |Mode|Description|
