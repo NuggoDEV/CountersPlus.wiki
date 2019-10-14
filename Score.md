@@ -13,6 +13,11 @@ For reference:
 - **2** is precise to the 100ths (90.25%, for example)
 - **4** is precise to the 10000ths (90.2463%, for example)
 
+#### Custom Rank Colors
+Allows Counters+ to color the Rank text depending on what rank you currently are at in a song.
+
+Rank Colors are defined in config as a hex value (`#00FFA3` for example), and as of yet do not have any UI to change them.
+
 #### Mode
 Mode is an generic option, found throughout many counters, that changes its display and functional behavior.
 
