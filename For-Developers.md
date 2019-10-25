@@ -2,7 +2,7 @@ Here is where you'll find tutorials and information about various development-re
 
 # Index
 Because this page might be long, here are some quick links to the various ways you can contribute to Counters+.
-- [Setting Up Your Project](https://github.com/Caeden117/CountersPlus/Wiki/For-Developers#getting-set-up)
+- [Setting Up Your Project](https://github.com/Caeden117/CountersPlus/wiki/For-Developers#getting-set-up)
 - [Custom Counter System](https://github.com/Caeden117/CountersPlus/wiki/For-Developers#custom-counter-system)
 - [Adding New Options to Existing Counters](https://github.com/Caeden117/CountersPlus/wiki/For-Developers#adding-new-options-to-existing-counters)
 
