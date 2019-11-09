@@ -74,6 +74,9 @@ Next, reference the CountersPlus.Custom namespace (`using CountersPlus.Custom;`)
 * **Name** is the display name to be displayed in the Counters+ Settings Menu. It is recommended to omit "Counter" from the name.
 * **BSIPAMod**/**Mod** are references to the plugin that created it. Use one or the other depending on if your plugin is a BSIPA plugin (Inherits `IBeatSaberPlugin`), or an IPA Reloaded plugin (Inherits `IPlugin`).
 * **Counter** is the *name* of the GameObject that contains your Counter. Make sure any and all UI components you have are parented to a `Canvas` component that is on this GameObject. ***You can only have 1 GameObject per Custom Counter!***
+* **Description** is an optional short description of what your counter does. It will be a hover text that appears when you hover over your cell in the Settings menu. By default, the hint text will tell the user the mod that created the counter.
+* **Icon_ResourceName** is an optional namespace location (Example: `CountersPlus.UI.Images.Logo.png`) to an image that will be used as the background for your cell in the Settings menu. By default, the background image would be a custom counter icon made by Counters+.
+* **RestrictedPositions** is an optional array of `CountersPlus.Config.ICounterPosition`s that restrict where your counter can be positioned. By default, all options are available.
 
 Finally, you can call `CustomCounterCreator.Create()` to create your Custom Counter.
 
@@ -122,7 +125,7 @@ When your Custom Counter is created for the first time, Counters+ will use your 
 ## Restricting Positions
 Perhaps, maybe your counter is too wide to fit above/below the Combo and Multiplier. Maybe you want the users to only place it above or below the highway and track?
 
-Counters+ also has a way for you to restrict where the user can position your counter. Just supply different `ICounterPositions` objects in `CustomCounterCreator.Create()`, and those will be the only options available to the user when editing your counter.
+Counters+ also has a way for you to restrict where the user can position your counter. Just supply different `ICounterPositions` objects in `CustomCounterCreator.Create()`, and those will be the only options available to the user when editing your counter. This has the exact same result as modifying `CustomCounter.RestrictedPositions`, but looks nicer in code.
 
 ```csharp
 using IPA.Loader;
