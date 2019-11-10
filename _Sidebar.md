@@ -2,6 +2,7 @@
 #### [Settings Menu](https://github.com/Caeden117/CountersPlus/wiki/Settings)
 #### [Performance/Optimization](https://github.com/Caeden117/CountersPlus/wiki/Performance-and-Optimization)
 #### [For Developers](https://github.com/Caeden117/CountersPlus/wiki/For-Developers)
+#### [Main Settings](https://github.com/Caeden117/CountersPlus/wiki/Main-Settings)
 ## [Counters](https://github.com/Caeden117/CountersPlus/wiki/Counter)
 #### [Missed](https://github.com/Caeden117/CountersPlus/wiki/Missed)
 #### [Notes](https://github.com/Caeden117/CountersPlus/wiki/Notes)
