@@ -65,7 +65,7 @@ public class Plugin : IBeatSaberPlugin {
 }
 ```
 
-***To prevent unwanted exceptions, put your Custom Counter creation code into its own separate function!***
+***To prevent unwanted exceptions, put your Custom Counter creation code into its own separate function!*** Better yet, create a separate folder for all things Counters+ Custom Counters to better organize your code.
 
 ## Adding A Custom Counter
 Next, reference the CountersPlus.Custom namespace (`using CountersPlus.Custom;`), and create a CustomCounter object.
@@ -73,10 +73,12 @@ Next, reference the CountersPlus.Custom namespace (`using CountersPlus.Custom;`)
 * **SectionName** is used as an identifier in the Counters+ config. ***Make sure it is unique!*** Do not plan on changing this once you have released your mod with Custom Counter support.
 * **Name** is the display name to be displayed in the Counters+ Settings Menu. It is recommended to omit "Counter" from the name.
 * **BSIPAMod**/**Mod** are references to the plugin that created it. Use one or the other depending on if your plugin is a BSIPA plugin (Inherits `IBeatSaberPlugin`), or an IPA Reloaded plugin (Inherits `IPlugin`).
-* **Counter** is the *name* of the GameObject that contains your Counter. Make sure any and all UI components you have are parented to a `Canvas` component that is on this GameObject. ***You can only have 1 GameObject per Custom Counter!***
+* **Counter** is the *name* of the GameObject that holds all of your text. Make sure any and all UI components you have are parented to a `Canvas` component that is on this GameObject. ***You can only have 1 GameObject per Custom Counter!***
 * **Description** is an optional short description of what your counter does. It will be a hover text that appears when you hover over your cell in the Settings menu. By default, the hint text will tell the user the mod that created the counter.
 * **Icon_ResourceName** is an optional namespace location (Example: `CountersPlus.UI.Images.Logo.png`) to an image that will be used as the background for your cell in the Settings menu. By default, the background image would be a custom counter icon made by Counters+.
 * **RestrictedPositions** is an optional array of `CountersPlus.Config.ICounterPosition`s that restrict where your counter can be positioned. By default, all options are available.
+* **CustomSettingsResource** is an optional namespace location (Example: `CountersPlus.UI.BSML.MainSettings.bsml`) to a BSML file that will be added on to the settings menu when your counter is selected.
+* **CustomSettingsHandler** is an optional Type of a MonoBehaviour (Example: `typeof(CountersPlusSettingsHandler)`) that will handle anything BSML-related from your custom settings file. It will automatically be created, so no need to do that yourself.
 
 Finally, you can call `CustomCounterCreator.Create()` to create your Custom Counter.
 
@@ -91,6 +93,7 @@ public class Plugin : IBeatSaberPlugin {
                Name = "Test",
                BSIPAMod = this,
                Counter = "testCounterGameObject",
+               Description = "A test Custom Counter."
           };
           CustomCounterCreator.Create(counter);
      }
