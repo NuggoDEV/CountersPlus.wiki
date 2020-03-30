@@ -45,6 +45,15 @@ The Custom Counter system is a way to store a reference to another mod's GameObj
 
 Developers who create UI Enhancement mods that take up part of the in-game UI space should probably look into Counters+ integration, as users may have setups that will collide with your mod.
 
+## Deprecated
+This old Custom Counter system is deprecated, and will be redone in the near future.
+
+Potential new systems include:
+- Using BSIPA's feature system to define all aspects of a Custom Counter in `manifest.json`
+  - This requires BSIPA's feature system to be done with JSON objects instead of an array of strings.
+- Using Attributes similar to BSIPA 4
+  - Will take some work, not sure if I can cover everything with them.
+
 ## Examples
 If you'd much rather not read a short tutorial, and want to look at some actual code, here are links to some GitHub projects that take advantage of Counters+'s Custom Counter system.
 - [FPS Counter](https://www.github.com/DeadlyKitten/FPS-Counter)
