@@ -179,13 +179,6 @@ If need be, advanced counter settings (Like lists of various options) are stored
 
 You can simply copy and paste code from the other BSML files and `ConfigModelController` classes to add your option to the Counters+ menu.
 
-## (Optional) Mock Counter
-If you feel your new option deserves being reflected in the display, go ahead and add it to the `MockCounter.cs` class.
-
-A Mock Counter is a counter that doesn't display actual data, it's only purpose is to give the user an idea of how it might look in-game.
-
-If you notice, `MockCounter.cs` is a mess. I didn't plan on someone else going as far as to make a new option. You'll find your way around it eventually!
-
 ## (Optional) Contributor
 If you've made it this far, congrats! A new option has been successfully added to an existing Counters+ counter. Good job! Go ahead and add your name and what you did to the `ContributorsAndDonators.cs` class, and you will show up in the Contributors list. Please keep your contribution message nice and short to make room for a second row of contributors (and/or to not get cut off by the edge of the screen)
 
