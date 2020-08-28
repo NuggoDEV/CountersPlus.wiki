@@ -3,12 +3,18 @@ Here is where you'll find tutorials and information about various development-re
 # Index
 Because this page might be long, here are some quick links to the various ways you can contribute to Counters+.
 - [Setting Up Your Project](https://github.com/Caeden117/CountersPlus/wiki/For-Developers#getting-set-up)
-- [Custom Counter System](https://github.com/Caeden117/CountersPlus/wiki/For-Developers#custom-counter-system)
+- [Legacy Custom Counter System](https://github.com/Caeden117/CountersPlus/wiki/For-Developers#legacy-custom-counter-system)
 - [Adding New Options to Existing Counters](https://github.com/Caeden117/CountersPlus/wiki/For-Developers#adding-new-options-to-existing-counters)
 
 # Getting Set Up
 After forking or cloning the Counters+ source, there are a few extra steps you need to accomplish to get the plugin building.
 
+## Counters+ 2.0.0 and Above
+To set the project up, simply right click the `Counters+` project in the Solution Explorer, and navigate to `Beat Saber Modding Tools >>> Set Beat Saber Directory...`. Click that, and the references should automatically be set up for you.
+
+If that does not work for whatever reason, right click the `References` dropdown underneath the Counters+ project in the Solution Explorer, then click `Beat Saber Reference Manager`. Simply uncheck a reference, then hit `Apply`. After that, re-check that reference, then click `Apply` again.
+
+## Counters+ 1.9.1 and Below
 In order to build this project, please add your Beat Saber directory path to the `Counters+.csproj.user` file located in the project directory. This file is in `.gitignore`, so it will not count as a changed file.
 
 ```xml
@@ -38,7 +44,7 @@ If you plan on adding any new dependencies which are located in the Beat Saber d
 ...
 ```
 
-# Custom Counter System
+# Legacy Custom Counter System
 Have you ever wanted to add a counter of your own to Counters+, but you want it to also be its own standalone mod? Counters+ has a solution that allows you to easily implement any Counter of choice into the Counters+ system, allowing people to easily reposition them as if it was part of Counters+.
 
 The Custom Counter system is a way to store a reference to another mod's GameObject in the Counters+ config, along with basic credits and other settings information, to allow a user to easily reconfigure the positioning of an outside counter as if it was part of Counters+.
