@@ -3,7 +3,7 @@ Here is where you'll find tutorials and information about various development-re
 # Index
 Because this page might be long, here are some quick links to the various ways you can contribute to Counters+.
 - [Setting Up Your Project](https://github.com/Caeden117/CountersPlus/wiki/For-Developers#getting-set-up)
-- [Legacy Custom Counter System](https://github.com/Caeden117/CountersPlus/wiki/For-Developers#legacy-custom-counter-system)
+- [Custom Counter System](https://github.com/Caeden117/CountersPlus/wiki/For-Developers#custom-counter-system)
 - [Adding New Options to Existing Counters](https://github.com/Caeden117/CountersPlus/wiki/For-Developers#adding-new-options-to-existing-counters)
 
 # Getting Set Up
@@ -44,129 +44,145 @@ If you plan on adding any new dependencies which are located in the Beat Saber d
 ...
 ```
 
-# Legacy Custom Counter System
-Have you ever wanted to add a counter of your own to Counters+, but you want it to also be its own standalone mod? Counters+ has a solution that allows you to easily implement any Counter of choice into the Counters+ system, allowing people to easily reposition them as if it was part of Counters+.
+# Custom Counter System
+Have you ever wanted to add a counter of your own to Counters+, but you want it to also be its own standalone mod? Counters+ has a solution that allows you to easily implement any Counter of choice into the Counters+ system.
 
-The Custom Counter system is a way to store a reference to another mod's GameObject in the Counters+ config, along with basic credits and other settings information, to allow a user to easily reconfigure the positioning of an outside counter as if it was part of Counters+.
+The Custom Counter system is a method of extending Counters+'s large array of counting technology by exposing easy to use methods for creating your own Counters from scratch within Counters+'s system, or re-using an existing Canvas.
 
 Developers who create UI Enhancement mods that take up part of the in-game UI space should probably look into Counters+ integration, as users may have setups that will collide with your mod.
 
-## Deprecated
-This old Custom Counter system is deprecated, and will be redone in the near future.
+### Dependency or No Dependency?
+The original Counters+ Custom Counter system was designed with the intention that a hard dependency on Counters+ was never necessary. While the new Custom Counter system keeps that dependency optional, it will be much easier on the side of the developer to create Custom Counters with the intent for a hard Counters+ dependency. With a hard dependency in mind, you do not have to worry about maintaining two separate parts of code; one for if Counters+ is installed, and one where it's not.
 
-Potential new systems include:
-- Using BSIPA's feature system to define all aspects of a Custom Counter in `manifest.json`
-  - This requires BSIPA's feature system to be done with JSON objects instead of an array of strings.
-- Using Attributes similar to BSIPA 4
-  - Will take some work, not sure if I can cover everything with them.
+## Getting Started
+To get started, go to your plugin's `manifest.json` file.
 
-## Examples
-If you'd much rather not read a short tutorial, and want to look at some actual code, here are links to some GitHub projects that take advantage of Counters+'s Custom Counter system.
-- [FPS Counter](https://www.github.com/DeadlyKitten/FPS-Counter)
-- [Deviation Counter](https://www.github.com/DeadlyKitten/DeviationCounter)
+Counters+ 2.0.0's Custom Counter system uses the new BSIPA Feature's system, introduced in BSIPA versions after `4.0.5`. If needed, you can grab the latest BSIPA builds [here](https://github.com/bsmg/BeatSaber-IPA-Reloaded/actions?query=workflow%3ABuild).
 
-## Beginnings
-To begin adding your counter to the Counters+ system, begin by adding Counters+ as a reference to your project, and check if Counters+ is installed (Preferably, in the `Init` or `OnApplicationStart` function of your `Plugin.cs` class.
+Here is an example Custom Counter defined in `manifest.json`:
 
-```csharp
-using IPA.Loader; //Add References from Beat Saber_Data/Managed
-public class Plugin : IBeatSaberPlugin {
-     public void Init(){
-          if (PluginManager.GetPlugin("Counters+")) {
-               AddCustomCounter();
-          }
-     }
-     //...
+```json
+"features": {
+  "CountersPlus.CustomCounter": {
+    "Name": "Example Custom Counter",
+    "CounterLocation": "ExampleCustomCounterMod.CustomCounter",
+    "ConfigDefaults": {
+      "Enabled": true,
+      "Position": "AboveCombo",
+      "Distance": 0
+    },
+    "BSML": {
+      "Resource": "ExampleCustomCounterMod.TestCustomUI.bsml",
+      "Host": "ExampleCustomCounterMod.TestCustomUIHost",
+      "Icon": "ExampleCustomCounterMod.william_gay.png"
+    }
+  }
 }
 ```
 
-***To prevent unwanted exceptions, put your Custom Counter creation code into its own separate function!*** Better yet, create a separate folder for all things Counters+ Custom Counters to better organize your code.
+If not defined already, add a `features` object to the manifest. Unlike previously, this new Features system uses an object, not an array. After this, you want to create a new child object under this, called `CountersPlus.CustomCounter`.
 
-## Adding A Custom Counter
-Next, reference the CountersPlus.Custom namespace (`using CountersPlus.Custom;`), and create a CustomCounter object.
+### Name (Required)
+The name of your Custom Counter. This displays in the Counters+ Settings Menu, as well as being used as an identifier for various internal components. **Be warned!** You should come up with a good name, because I do not recommend changing it after it's first public release!
 
-* **SectionName** is used as an identifier in the Counters+ config. ***Make sure it is unique!*** Do not plan on changing this once you have released your mod with Custom Counter support.
-* **Name** is the display name to be displayed in the Counters+ Settings Menu. It is recommended to omit "Counter" from the name.
-* **BSIPAMod**/**Mod** are references to the plugin that created it. Use one or the other depending on if your plugin is a BSIPA plugin (Inherits `IBeatSaberPlugin`), or an IPA Reloaded plugin (Inherits `IPlugin`).
-* **Counter** is the *name* of the GameObject that holds all of your text. Make sure any and all UI components you have are parented to a `Canvas` component that is on this GameObject. ***You can only have 1 GameObject per Custom Counter!***
-* **Description** is an optional short description of what your counter does. It will be a hover text that appears when you hover over your cell in the Settings menu. By default, the hint text will tell the user the mod that created the counter.
-* **Icon_ResourceName** is an optional namespace location (Example: `CountersPlus.UI.Images.Logo.png`) to an image that will be used as the background for your cell in the Settings menu. By default, the background image would be a custom counter icon made by Counters+.
-* **RestrictedPositions** is an optional array of `CountersPlus.Config.ICounterPosition`s that restrict where your counter can be positioned. By default, all options are available.
-* **CustomSettingsResource** is an optional namespace location (Example: `CountersPlus.UI.BSML.MainSettings.bsml`) to a BSML file that will be added on to the settings menu when your counter is selected.
-* **CustomSettingsHandler** is an optional Type of a MonoBehaviour (Example: `typeof(CountersPlusSettingsHandler)`) that will handle anything BSML-related from your custom settings file. It will automatically be created, so no need to do that yourself.
+### Description
+A description for your Custom Counter. Currently unused.
 
-Finally, you can call `CustomCounterCreator.Create()` to create your Custom Counter.
+### CounterLocation (Required)
+The namespace location to the Custom Counter you want to implement. This can be a `MonoBehaviour`, a class that inherits a Counters+ Custom Counter type, or neither of those.
 
-```csharp
-using IPA.Loader;
-using CountersPlus.Custom;
-public class Plugin : IBeatSaberPlugin {
-     //...
-     private void AddCustomCounter() {
-          CustomCounter counter = new CustomCounter {
-               SectionName = "testCounter",
-               Name = "Test",
-               BSIPAMod = this,
-               Counter = "testCounterGameObject",
-               Description = "A test Custom Counter."
-          };
-          CustomCounterCreator.Create(counter);
-     }
-}
+**DO NOT WORRY ABOUT CREATING AN INSTANCE!** Counters+ uses Zenject to new up an instance of your Custom Counter when entering a song. This also means you can take full advantage of Zenject in your Custom Counters!
+
+### ConfigDefaults
+If you wish to provide your own defaults on where the counter will go, override this object. This is a `ConfigModel`, and is comprised of 3 parts:
+- **Enabled** which controls, well, whether or not it's enabled in the first place.
+- **Position** is an Enum of string values that act as a "relative" point to go off of. Valid options are:
+  - `AboveCombo` and `BelowCombo`
+  - `AboveMultiplier` and `BelowMultiplier`
+  - `BelowEnergy`
+  - `AboveHighway`
+- **Distance** is steps taken away from these relative points to determine the final position.
+
+### BSML
+This is an optional object which describes behavior in the Counters+ Settings Menu. You can skip this object if you do not plan on offering config options, or a custom icon.
+
+#### Resource
+This is a namespace location to a `.bsml` file, which will be appended underneath the `ConfigModel` options.
+
+For this BSML file, it is recommended to base your UI off of this template to keep consistent with Counters+:
+
+```xml
+<vertical xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:schemaLocation='https://monkeymanboy.github.io/BSML-Docs/ https://raw.githubusercontent.com/monkeymanboy/BSML-Docs/gh-pages/BSMLSchema.xsd' spacing='1' horizontal-fit='PreferredSize' vertical-fit='PreferredSize'>
+     <!-- BSML goes here -->
+</vertical>
 ```
 
-And that's it! If it has not yet been created, Counters+ will append the custom counter to its `CountersPlus.ini` file, and will go off of that from now on. Your Counter can now be subject to the same base configuration settings as every counter!
+You may safely leave this blank; if so, no additional content (or host objects) will be appended.
 
-## Custom Counter Defaults
-Currently, the default settings for every custom counter is Below Combo, with a Distance of 2. If you instead want your Counter to appear someplace else, Counters+ has a way for you to attach defaults with your custom counter.
+#### Host
+This is a namespace location to a Type, which will handle all `UIValue`s, `UIAction`s, and `UIEvent`s for your provided BSML file.
 
-Simply create a `CustomConfigModel` object (with the name as the parameter), edit your default settings, and then input those defaults along with the counter in `CustomCounterCreator.Create()`
+Like with `CounterLocation`, Counters+ uses Zenject magic to automatically create this object when it is needed. You can also take full advantage of Zenject inside this object.
 
-```csharp
-using IPA.Loader;
-using CountersPlus.Custom;
-public class Plugin : IBeatSaberPlugin {
-     //...
-     private void AddCustomCounter() {
-          //...
-          CustomConfigModel defaults = new CustomConfigModel(counter.Name);
-          defaults.Enabled = true;
-          defaults.Position = CountersPlus.Config.ICounterPositions.AboveCombo;
-          defaults.Distance = 0; //"Index" is obsolete, use Distance instead.
-          CustomCounterCreator.Create(counter, defaults);
-     }
-}
-```
+#### Icon
+This is a namespace location to an Image, which will override the default Custom Counter icon in the list of all Counters.
 
-When your Custom Counter is created for the first time, Counters+ will use your `CustomConfigModel` as defaults when saving to config.
+I'm unsure of exactly all the supported file formats, but I'm 100% certain `.png` works, and about 85% certain `.jpg` works. I wouldn't test your luck with anything else.
 
-## Restricting Positions
-Perhaps, maybe your counter is too wide to fit above/below the Combo and Multiplier. Maybe you want the users to only place it above or below the highway and track?
+## Creating a Counter
+If you already have a `MonoBehaviour` that you wish to reuse, then *sure*, you can plug that into the `CounterLocation` and Counters+ will gladly pick it up and load it in game. However, I really recommend that you create the Custom Counter from scratch to fully take advantage of all that Counters+ 2.0.0 has to offer.
 
-Counters+ also has a way for you to restrict where the user can position your counter. Just supply different `ICounterPositions` objects in `CustomCounterCreator.Create()`, and those will be the only options available to the user when editing your counter. This has the exact same result as modifying `CustomCounter.RestrictedPositions`, but looks nicer in code.
+Counters+ provides a few public classes, in the `CountersPlus.Counters.Custom` namespace, which you can inherit to speed up your custom counting.
 
-```csharp
-using IPA.Loader;
-using CountersPlus.Custom;
-using CountersPlus.Config; //ICounterPositions is in here.
-public class Plugin : IBeatSaberPlugin {
-     //...
-     private void AddCustomCounter() {
-          //...
-          CustomCounterCreator.Create(counter, defaults, ICounterPositions.AboveHighway, ICounterPositions.BelowEnergy);
-     }
-}
-```
+### `BasicCustomCounter`
+This is a barebones Custom Counter class that only provides you with a few utility objects (Injected with Zenject), as well as some methods to help get you started.
 
-...It really is as simple as that! *If you do not input any restricted positions, the counter will instead be able to use all 6.*
+#### CanvasUtility
+`CanvasUtility` is a field inside this class that provides you with quick access to functions related to Counters+ canvases, as well as quick and easy text generation.
 
-## What's the Point?
-The main reason for the Custom Counter system is to prevent mods from having to depend on Counters+ in order to function. Custom Counters is more of a bonus if the user also happens to have Counters+ installed.
+#### Settings
+This is the `CustomConfigModel` that is used for your Custom Counter. You can use this, combined with `CanvasUtility`, to easily create custom text in just one line of code.
 
-Along with this, any mod developers who happen to develop UI Enhancement mods will no longer have to worry about interfering with Counters+'s UI as they can integrate their own UI elements and have them become a part of the Counters+ system.
+#### CounterInit
+CounterInit is an abstract method (Meaning you have to override it) which is called when Counters+ loads the object. This is where you create your counter text, and subscribe to events.
+
+#### CounterDestroy
+CounterDestroy is an abstract method (Meaning you have to override it) which is called when the object is destroyed. This is where you clean up after yourself; unsubscribe from events, and destroy anything that might not automatically be picked up by Unity.
+
+### `CanvasCustomCounter`
+If you *really* want to reuse an existing Canvas, then you can let Counters+ reposition it for you with a few additional lines of code, and a Custom Counter.
+
+This `CanvasCustomCounter` class inherits `BasicCustomCounter`, so helpers like the `Settings` object and `CanvasUtility` will also make its way over to `CanvasCustomCounter`.
+
+The `CanvasCustomCounter` class is designed to look for a defined Canvas object, whether by name or by direct reference, and re-parent and reposition it into the Counters+ system.
+
+#### CanvasReference
+This is a virtual property (Meaning overriding it is optional) which points to a direct `Canvas` object. You should try using this first. Remember: The Custom Counter you will be using can take full advantage of Zenject. If your mod happens to use Zenject for its own components, you can easily inject your main Canvas into the Custom Counter type.
+
+#### CanvasObjectName
+This is a virtual property (Meaning overriding it is optional) which gives the exact, case-sensitive name to a GameObject with an attached `Canvas` component. *This should be your Plan B.* Counters+ will give your Custom Counter 10 shots to find this Canvas object before giving up.
+
+#### PreReparent
+This is a virtual method (Meaning overriding it is optional) that is triggered before Counters+ attempts to search for your Canvas. This is essentially the same as `CounterInit`, in case you still need to do event subscribing.
+
+#### PostReparent
+This is a virtual method (Meaning overriding it is optional) that is triggered after Counters+ has *successfully* re-parented your Canvas into the Counters+ system. If there is any repositioning or manual work that still needs to be done, you can do so in the `PostReparent` function.
+
+## Helper Interfaces
+But wait, there's more!
+
+If you need to subscribe to basic game events, such as note cutting/missing and score updating, Counters+ has interfaces that expose these events for you, and will automatically trigger them without you needing to go out, find an object reference, and subscribing to these events yourself. One more thing, these interfaces are designed so that, in the case of a breaking game update, Counters+ will only break in one spot. This means that I would only have to fix code in one place, and these interfaces will be fully operational.
+
+These helper interfaces are located in the `CountersPlus.Counters.Interfaces` namespace.
+
+### INoteEventHandler
+This interface exposes basic note cut and missing events.
+
+### IScoreEventHandler
+This interface exposes basic score updating, and max score updating events. Both methods only give out modified scores (As in, score when taking into account the user's modifier bonus).
 
 # Adding New Options to Existing Counters
-If you feel that an existing Counters+ counter needs a new feature, or option, then it might be worth forking Counters+ for yourself and looking into adding this yourself. This short section will cover the 3 main components you need to cover in order to add a new option to Counters+, complete with UI support.
+If you feel that an existing Counters+ counter needs a new feature or option, then it might be worth forking Counters+ for yourself and looking into adding this yourself. This short section will cover the 3 main components you need to cover in order to add a new option to Counters+, complete with UI support.
 
 We'll assume that you've already forked Counters+, got the project set up, and fixed any reference issues.
 
