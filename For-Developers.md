@@ -189,20 +189,17 @@ We'll assume that you've already forked Counters+, got the project set up, and f
 ## Adding to a ConfigModel
 The first thing you should do when adding a new Counters+ option is to add it to an existing ConfigModel.
 
-A `ConfigModel` is an abstract class located in `CountersPlus.Utils.Config.cs` which holds configuration data for every counter in Counters+. Each Counter in Counters+ have an inherited ConfigModel class of their own, also located in the bottom of `Config.cs`. Find the ConfigModel class of the Counter you wish to add an option to, and add it, along with the default value you wish to assign. Do not add to the `ConfigModel` class itself, as you'll find that option for every single Counter in Counters+. Unless you want to.
+A `ConfigModel` is an abstract class located in `CountersPlus.ConfigModels` which holds configuration data for every counter in Counters+. Each Counter in Counters+ have an inherited ConfigModel class of their own, also located in the bottom of `Config.cs`. Find the ConfigModel class of the Counter you wish to add an option to, and add it, along with the default value you wish to assign. Do not add to the `ConfigModel` class itself, as you'll find that option for every single Counter in Counters+. Unless you want to.
+
+The `ConfigModel` objects are also used as hosts in BSML, so add any BSML-related attributes and information here too.
 
 ## Modifying Counter code
-With your new Option in hand, go into the `Counters` folder of the Counters+ solution and modify the counter class you want with that new option. All of the Counters have a `settings` variable, which you can easily use to access your new setting. If you wish to add an option for all counters, add it to the abstract `Counter<T>` class.
+With your new Option in hand, go into the `Counters` folder of the Counters+ solution and modify the counter class you want with that new option. All of the Counters have a `Settings` variable, which you can easily use to access your new setting.
 
 ## Settings UI
-Now it's time to add your setting to the Counters+ Settings UI. For every counter, their advanced settings are located in two separate places: `CountersPlus.UI.BSML.Config` for the UI "blueprints", and `CountersPlus.UI.ViewControllers.ConfigModelControllers` for the code that handles retrieving and setting `ConfigModel` variables according to the BSML UI elements.
+Now it's time to add your setting to the Counters+ Settings UI. For every counter, their BSML files are located in `CountersPlus.UI.BSML.Config`.
 
-If need be, advanced counter settings (Like lists of various options) are stored in `CountersPlus.UI.AdvancedCounterSettings.cs`
-
-You can simply copy and paste code from the other BSML files and `ConfigModelController` classes to add your option to the Counters+ menu.
-
-## (Optional) Contributor
-If you've made it this far, congrats! A new option has been successfully added to an existing Counters+ counter. Good job! Go ahead and add your name and what you did to the `ContributorsAndDonators.cs` class, and you will show up in the Contributors list. Please keep your contribution message nice and short to make room for a second row of contributors (and/or to not get cut off by the edge of the screen)
+You can simply copy and paste code from the other BSML files to add your option to the Counters+ menu.
 
 ## Pull Request
 Once you're done, shoot a pull request to the master branch, and I'll look over it and see if it's good enough to merge into master.
