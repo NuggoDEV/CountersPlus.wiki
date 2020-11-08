@@ -28,6 +28,9 @@ The Mode options for Score Counter are:
 |Mode|Description|
 |-|-|
 |**Original**|Default mode, hijacking the base game counter w/Counters+ text.|
-|**Base Game**|Leaves the Base Game text alone, while still allowing you to reposition it.|
-|**Leave Points**|**Original** mode, except the Points text remains under the Combo counter.|
-|**Percent Only**|**Original** mode, but the Points text gets removed entirely.
+|**Dont Move Points**|Moves the Rank and Percentage text to where you want, but leaves the Points text.|
+|**Remove Rank**|Removes the Rank letter text (*SS*, *S*, *A*, etc.)|
+|**Remove Percentage**|Removes the Percentage text.|
+
+## Remarks
+If you want a combination of **Remove Rank** and **Remove Percentage** mode, disable the **Advanced HUD** option in the Base Game's Player Settings menu.
