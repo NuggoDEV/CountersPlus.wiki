@@ -18,10 +18,10 @@ Have you ever wanted to add a counter of your own to Counters+, but you want it 
 
 The Custom Counter system is a method of extending Counters+'s large array of counting technology by exposing easy to use methods for creating your own Counters from scratch within Counters+'s system, or re-using an existing Canvas.
 
-Developers who create UI Enhancement mods that take up part of the in-game UI space should probably look into Counters+ integration, as users may have setups that will collide with your mod.
+Developers who create UI Enhancement mods should look into Counters+ integration, as users may have setups that will collide with your mod.
 
 ### Dependency or No Dependency?
-The original Counters+ Custom Counter system was designed with the intention that a hard dependency on Counters+ was never necessary. While the new Custom Counter system keeps that dependency optional, it will be much easier on the side of the developer to create Custom Counters with the intent for a hard Counters+ dependency. With a hard dependency in mind, you do not have to worry about maintaining two separate parts of code; one for if Counters+ is installed, and one where it's not.
+The original Counters+ Custom Counter system was designed with the intention that a hard dependency on Counters+ was never necessary. While the new Custom Counter system keeps that dependency optional, **it will be much easier on the side of the developer to create Custom Counters with the intent for a hard Counters+ dependency.** With a hard dependency in mind, you do not have to worry about maintaining two separate parts of code; one for if Counters+ is installed, and one where it's not.
 
 ## Getting Started
 To get started, go to your plugin's `manifest.json` file.
