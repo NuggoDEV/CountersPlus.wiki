@@ -9,6 +9,8 @@ Because this page might be long, here are some quick links to the various ways y
 # Getting Set Up
 After forking or cloning the Counters+ source, there are a few extra steps you need to accomplish to get the plugin building.
 
+Counters+ was made using [Zinga's Beat Saber Modding Tools](https://github.com/Zingabopp/BeatSaberModdingTools). It is highly recommended you install this plugin, as it makes mod development much easier.
+
 To set the project up, simply right click the `Counters+` project in the Solution Explorer, and navigate to `Beat Saber Modding Tools >>> Set Beat Saber Directory...`. Click that, and the references should automatically be set up for you.
 
 If that does not work for whatever reason, right click the `References` dropdown underneath the Counters+ project in the Solution Explorer, then click `Beat Saber Reference Manager`. Simply uncheck a reference, then hit `Apply`. After that, re-check that reference, then click `Apply` again.
@@ -16,12 +18,10 @@ If that does not work for whatever reason, right click the `References` dropdown
 # Custom Counter System
 Have you ever wanted to add a counter of your own to Counters+, but you want it to also be its own standalone mod? Counters+ has a solution that allows you to easily implement any Counter of choice into the Counters+ system.
 
-The Custom Counter system is a method of extending Counters+'s large array of counting technology by exposing easy to use methods for creating your own Counters from scratch within Counters+'s system, or re-using an existing Canvas.
-
 Developers who create UI Enhancement mods should look into Counters+ integration, as users may have setups that will collide with your mod.
 
 ### Dependency or No Dependency?
-The original Counters+ Custom Counter system was designed with the intention that a hard dependency on Counters+ was never necessary. While the new Custom Counter system keeps that dependency optional, **it will be much easier on the side of the developer to create Custom Counters with the intent for a hard Counters+ dependency.** With a hard dependency in mind, you do not have to worry about maintaining two separate parts of code; one for if Counters+ is installed, and one where it's not.
+While the Custom Counter system will always be designed such that a Counters+ dependency is optional, **it will be easier on the side of the developer to have a hard Counters+ dependency.** With a hard dependency in mind, you do not have to worry about maintaining two separate parts of code; one for if Counters+ is installed, and one where it's not.
 
 ## Getting Started
 To get started, go to your plugin's `manifest.json` file.
