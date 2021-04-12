@@ -10,7 +10,10 @@ To access this settings menu, find the "Counters+" button located in the Mods se
 
 ## Interacting
 
-Near the bottom, you should see 3 tabs: "Main", "Counters", and "HUDs". **Main** takes you to a screen that allows global configuration of Counters+. **Counters** allows easy configuration of each individual counter. **HUDs** allows easy addition and modification of canvases.
+Near the bottom, you should see 3 tabs: "Main", "Counters", and "HUDs".
+- **Main** allows you to change global settings in Counters+. This is selected by default.
+- **Counters** allows easy configuration of each individual counter.
+- **HUDs** allows easy addition and modification of canvases, which are essentially groups of various counters.
 
 To edit a counter, head into the **Counters** tab, and click on the corresponding icon in the bottom of the menu. The settings corresponding to that counter will display on the right panel.
 
