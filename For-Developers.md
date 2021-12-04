@@ -2,9 +2,105 @@ Here is where you'll find tutorials and information about various development-re
 
 # Index
 Because this page might be long, here are some quick links to the various ways you can contribute to Counters+.
+- [Heck Integration](https://github.com/Caeden117/CountersPlus/wiki/For-Developers#heck-integration)
 - [Setting Up Your Project](https://github.com/Caeden117/CountersPlus/wiki/For-Developers#getting-set-up)
 - [Custom Counter System](https://github.com/Caeden117/CountersPlus/wiki/For-Developers#custom-counter-system)
 - [Adding New Options to Existing Counters](https://github.com/Caeden117/CountersPlus/wiki/For-Developers#adding-new-options-to-existing-counters)
+
+# Heck Integration
+As of Counters+ `2.2.3`, there is now an optional integration with Heck, the mod that powers Noodle Extensions and Chroma. Counters+ can now utilize its Settings Setter feature to allow mappers to control Counters+ on a map-per-map basis.
+
+Unfortunately, Counters+ has *way* too many settings to document them all here. We even generate them dynamically; the list will change with every addition and removal from Counters+.
+
+**Category ID:** `_countersPlus`
+**Setting Names:** `_<counterName><PropertyName>`
+
+## Example
+
+```json
+{
+  "_version": "2.0.0",
+  "_songName": "NULCTRL MEISO FLIP",
+  // ...
+  "_difficultyBeatmapSets": [
+    {
+      "_beatmapCharacteristicName": "Standard",
+      "_difficultyBeatmaps": [
+        {
+          "_difficulty": "ExpertPlus",
+          "_difficultyRank": 9,
+          "_beatmapFilename": "ExpertPlusStandard.dat",
+          "_noteJumpMovementSpeed": 19,
+          "_customData": {
+            "_settings": {
+              "_countersPlus":{
+                // Main Settings
+                "_mainEnabled" : true,
+                "_mainHideCombo" : true,
+                "_mainHideMultiplier" : true,
+                "_mainParentedToBaseGameHUD" : false,
+                "_mainSize" : 10,
+                "_mainPositionScale" : 3,
+                "_mainPosX" : 0,
+                "_mainPosY" : 0,
+                "_mainPosZ" : 2,
+                "_mainRotX" : 45,
+                "_mainRotY" : 0,
+                "_mainRotZ" : 0,
+                "_mainCurveRadius" : 15,
+                "_mainDistanceModifier" : 1,
+
+                // Missed settings
+                "_missedEnabled" : true,
+                "_missedPosition" : "AboveCombo",
+                "_missedDistance" : -1,
+                "_missedCountBadCuts" : true,
+                "_missedCanvasID" : -1,
+
+                // Progress settings
+                "_progressEnabled" : true,
+                "_progressPosition" : "AboveMultiplier",
+                "_progressDistance" : -1,
+                "_progressMode" : "Original",
+                "_progressCanvasID" : -1,
+
+                // Score settings
+                "_scoreEnabled" : true,
+                "_scorePosition" : "AboveHighway",
+                "_scoreDistnace" : -1,
+                "_scoreMode" : "Original",
+                "_scoreDecimalPrecision" : 4,
+                "_scoreCustomRankColors" : true,
+                "_scoreSSColor" : "#FFFFFF",
+                "_scoreSColor" : "#FFFF00",
+                "_scoreAColor" : "#FF00FF",
+                "_scoreBColor" : "#FF0000",
+                "_scoreCColor" : "#00FFFF",
+                "_scoreDColor" : "#00FF00",
+                "_scoreEColor" : "#0000FF",
+                "_scoreCanvasID" : -1,
+
+                // PB settings
+                "_personalBestEnabled" : true,
+                "_personalBestCanvasID" : -1,
+                "_personalBestUnderScore" : true,
+                "_personalBestDecimalPrecision" : 4,
+
+                // We don't want additional counters, disable the rest
+                "_speedEnabled" : false,
+                "_cutEnabled" : false,
+                "_spinometerEnabled" : false,
+                "_notesLeftEnabled" : false,
+                "_failEnabled" : false
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+```
 
 # Getting Set Up
 After forking or cloning the Counters+ source, there are a few extra steps you need to accomplish to get the plugin building.
