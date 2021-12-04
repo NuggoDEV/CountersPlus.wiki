@@ -67,7 +67,7 @@ Unfortunately, Counters+ has *way* too many settings to document them all here. 
                 // Score settings
                 "_scoreEnabled" : true,
                 "_scorePosition" : "AboveHighway",
-                "_scoreDistnace" : -1,
+                "_scoreDistance" : -1,
                 "_scoreMode" : "Original",
                 "_scoreDecimalPrecision" : 4,
                 "_scoreCustomRankColors" : true,
