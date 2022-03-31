@@ -13,3 +13,4 @@
 #### [Spinometer](https://github.com/Caeden117/CountersPlus/wiki/Spinometer)
 #### [Notes Left](https://github.com/Caeden117/CountersPlus/wiki/Notes-Left)
 #### [Fail](https://github.com/Caeden117/CountersPlus/wiki/Fail)
+#### [Multiplayer Rank](https://github.com/Caeden117/CountersPlus/wiki/Multiplayer-Rank)
