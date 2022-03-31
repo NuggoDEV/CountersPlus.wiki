@@ -131,6 +131,7 @@ Here is an example Custom Counter defined in `manifest.json`:
   "CountersPlus.CustomCounter": {
     "Name": "Example Custom Counter",
     "CounterLocation": "ExampleCustomCounterMod.CustomCounter",
+    "MultiplayerReady": true,
     "ConfigDefaults": {
       "Enabled": true,
       "Position": "AboveCombo",
