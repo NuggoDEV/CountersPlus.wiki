@@ -17,7 +17,7 @@ Unfortunately, Counters+ has *way* too many settings to document them all here. 
 
 ## Example
 
-```json
+```jsonc
 {
   "_version": "2.0.0",
   "_songName": "NULCTRL MEISO FLIP",
