@@ -153,6 +153,11 @@ The name of your Custom Counter. This displays in the Counters+ Settings Menu, a
 ### Description
 A description for your Custom Counter. Currently unused.
 
+### MultiplayerReady
+Introduced in Counters+ 2.3.0, this is an opt-in flag which allows Custom Counters to load in Multiplayer.
+
+__By default, all Custom Counters are disabled in Multiplayer.__ This is to preserve compatibility with older Custom Counters, which might not play nicely when thrown into Multiplayer. When ready, developers can enable their Custom Counters in Multiplayer by setting this flag to `true`.
+
 ### CounterLocation (Required)
 The namespace location to the Custom Counter you want to implement. This can be a `MonoBehaviour`, a class that inherits a Counters+ Custom Counter type, or neither of those.
 
